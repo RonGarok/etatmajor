@@ -37,8 +37,8 @@ const techs=[
 const branchOrder=['Industrie','Terre','Mer','Air','Systèmes'];
 let forceFilter='land';
 function player(){return moi==null?null:P[moi]}
-function ensure(p){if(!p)return;if(!Array.isArray(p.forces))p.forces=[];if(!p.recherches||typeof p.recherches!=='object')p.recherches={};}
-function hasTech(p,id){return !id||!!p.recherches?.[id]}
+function ensure(p){if(!p)return;if(!Array.isArray(p.forces))p.forces=[];if(!p.recherches||typeof p.recherches!=='object')p.recherches={};if(!p.tech||typeof p.tech!=='object')p.tech={};for(const k of ['or','acier','sci'])if(!Number.isFinite(Number(p[k])))p[k]=0;}
+function hasTech(p,id){return !id||!!p.recherches?.[id]||!!p.tech?.[id]}
 function makeTitle(title,sub){const head=el('div','ui-panel-title');head.append(el('strong','',title),el('span','',sub||''));return head}
 function showPanel(name){
  const panel=$('#menu');if(!panel)return;
@@ -116,7 +116,7 @@ function renderResearch(){
    const done=hasTech(p,t.id),available=t.req.every(r=>hasTech(p,r));
    const b=el('button','research-node'+(done?' done':available?' available':''));b.type='button';b.disabled=done||!available||p.sci<t.cost||p.or<t.money;
    b.append(el('strong','',(done?'✓ ':'')+t.name),el('small','',t.desc),el('span','research-cost',done?'Acquise':t.cost+' recherche · '+t.money+' Md'));
-   if(!done)b.addEventListener('click',()=>{if(!t.req.every(r=>hasTech(p,r))||p.sci<t.cost||p.or<t.money)return;p.sci-=t.cost;p.or-=t.money;p.recherches[t.id]=true;log('Recherche terminée : '+t.name+'.');maj()});
+   if(!done)b.addEventListener('click',()=>{if(!t.req.every(r=>hasTech(p,r))||p.sci<t.cost||p.or<t.money)return;p.sci-=t.cost;p.or-=t.money;p.recherches[t.id]=true;p.tech[t.id]=true;log('Recherche terminée : '+t.name+'.');maj()});
    col.append(b);
   }
   tree.append(col);
