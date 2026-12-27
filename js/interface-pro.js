@@ -150,7 +150,7 @@ function renderEconomy(){
  const stats=el('div','nation-strip');stats.append(statCard('Trésorerie',fmt(p.or)+' Md'),statCard('Acier',fmt(p.acier)),statCard('PIB',fmt(p.pib)+' Md'),statCard('Stabilité',fmt(p.stab)+' %'));fiche.append(stats);
  const grid=el('div','ui-dashboard-grid'),res=dashCard('Réserves nationales'),dev=dashCard('Capacités civiles');
  res.append(resourceRow('Budget disponible',fmt(p.or)+' Md'),resourceRow('Acier disponible',fmt(p.acier)),resourceRow('Recherche accumulée',fmt(p.sci)));
- for(const [name,key] of [['Infrastructures','infrastructure'],['Écoles','ecole'],['Établissements de santé','hopital'],['Capacités énergétiques','centrale']])dev.append(resourceRow(name,fmt(p[key]||0));
+ for(const [name,key] of [['Infrastructures','infrastructure'],['Écoles','ecole'],['Établissements de santé','hopital'],['Capacités énergétiques','centrale']])dev.append(resourceRow(name,fmt(p[key]||0)));
  grid.append(res,dev);fiche.append(grid);
  fiche.append(el('h3','','Programmes de développement'));
  const projects=[['Éducation',15,p=>{p.ecole=(p.ecole||0)+1;p.sci+=25}],['Santé publique',15,p=>{p.hopital=(p.hopital||0)+1;p.stab=Math.min(95,(p.stab||0)+6)}],['Infrastructures civiles',20,p=>{p.infrastructure=(p.infrastructure||0)+1;p.or+=5}],['Transition énergétique',25,p=>{p.centrale=(p.centrale||0)+1;p.acier+=10}],['Fonds de recherche',10,p=>p.sci+=45]];
