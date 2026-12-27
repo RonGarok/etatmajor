@@ -87,7 +87,7 @@ function renderForces(){
  const filtered=units.filter(u=>u.domain===forceFilter);
  for(const u of filtered){
   const unlocked=hasTech(p,u.unlock),count=p.forces.filter(x=>x.type===u.id).length;
-  const card=el('article','force-card'),token=el('div','force-token '+u.domain,u.icon),meta=el('div','force-meta');
+  const card=el('article','force-card'),token=el('div','force-token '+u.domain+' force-token-'+u.id,u.icon),meta=el('div','force-meta');
   card.style.setProperty('--unit-color',domains.find(d=>d.id===u.domain).color);
   meta.append(el('strong','',u.name),el('small','',u.role+(unlocked?'':' · Recherche requise')));
   card.append(token,meta,el('span','force-count','×'+count));list.append(card);
