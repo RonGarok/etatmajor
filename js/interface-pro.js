@@ -142,7 +142,7 @@ function renderJournal(){
 function renderCurrent(){
  buildDock();
  const panel=$('#menu');if(panel.hidden)return;
- if(onglet==='Conseil'){const a=panel.querySelector('a');if(a)a.hidden=true;return}
+ if(onglet==='Conseil'){setPanelTitle('Conseil',player()?.nom||'Priorités nationales');const a=panel.querySelector('a');if(a)a.hidden=true;return}
  if(onglet==='Forces')renderForces();
  else if(onglet==='Recherche')renderResearch();
  else if(onglet==='Diplomatie')renderDiplomacy();
