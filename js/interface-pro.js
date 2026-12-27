@@ -39,7 +39,7 @@ function renderTree(){
  if(!p){fiche.append(el('p','','Sélectionne un pays pour consulter son arbre technologique.'));return}
  if(!p.tech||typeof p.tech!=='object')p.tech={};
  const stats=el('div','tech-resource-strip');
- stats.append(el('div','tech-resource',el('small','','Recherche').textContent+' · '+fmt(p.sci||0)),el('div','tech-resource','Trésorerie · '+fmt(p.or||0)+' Md'),el('div','tech-resource','Technologies · '+allTech.filter(t=>hasTech(p,t.id)).length+'/'+allTech.length));
+ stats.append(el('div','tech-resource','Recherche · '+fmt(p.sci||0)),el('div','tech-resource','Trésorerie · '+fmt(p.or||0)+' Md'),el('div','tech-resource','Technologies · '+allTech.filter(t=>hasTech(p,t.id)).length+'/'+allTech.length));
  fiche.append(stats);
  const tree=el('div','research-tree');
  for(const branch of branches){
@@ -71,7 +71,7 @@ function addTreeTab(){
 }
 const previousMaj=typeof maj==='function'?maj:null;
 if(previousMaj){
- window.maj=function(){
+ maj=function(){
   previousMaj();
   addTreeTab();
   if(typeof onglet!=='undefined'&&onglet==='Arbre')renderTree();
