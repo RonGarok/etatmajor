@@ -102,3 +102,19 @@ main{min-height:0;flex:1;padding-bottom:0}
  .research-tree{max-height:calc(55vh - 100px)}
  .force-list{max-height:calc(55vh - 155px)}
 }
+
+/* Textures distinctes par famille d'unité */
+body{padding-bottom:52px}
+#menu #fiche{flex:1 1 auto;min-height:0}
+.force-token-inf{background:repeating-linear-gradient(45deg,#4c634e 0 3px,#344637 3px 6px),repeating-linear-gradient(-45deg,#71806422 0 2px,transparent 2px 5px)}
+.force-token-reco{background:radial-gradient(circle at 3px 3px,#b7c6a0 1px,transparent 1.5px) 0 0/7px 7px,#334b3c}
+.force-token-armor{background:repeating-linear-gradient(0deg,#62705a 0 5px,#3c4c3b 5px 8px),repeating-linear-gradient(90deg,transparent 0 6px,#b3b58a44 6px 8px)}
+.force-token-engineer{background:linear-gradient(90deg,transparent 46%,#c2b78a55 47% 53%,transparent 54%),linear-gradient(0deg,transparent 46%,#c2b78a55 47% 53%,transparent 54%),#3c5143;background-size:10px 10px}
+.force-token-patrol{background:repeating-linear-gradient(165deg,#426a82 0 4px,#28475b 4px 8px)}
+.force-token-frigate{background:repeating-linear-gradient(90deg,#4f7186 0 5px,#2e4a60 5px 8px),repeating-linear-gradient(0deg,transparent 0 7px,#a8c0ce44 7px 8px)}
+.force-token-sub{background:radial-gradient(circle,#9cb5c3 1px,transparent 1.5px) 0 0/8px 8px,#203b4e}
+.force-token-carrier{background:repeating-linear-gradient(0deg,#6e8fa0 0 3px,#34556a 3px 7px),linear-gradient(90deg,transparent 48%,#d4dfe2 49% 51%,transparent 52%)}
+.force-token-fighter{background:repeating-linear-gradient(135deg,#82734e 0 2px,#4c4938 2px 6px)}
+.force-token-support{background:repeating-linear-gradient(45deg,#88764f 0 4px,#514a37 4px 8px),linear-gradient(90deg,transparent 0 40%,#d0c49a55 40% 43%,transparent 43%)}
+.force-token-transport{background:repeating-linear-gradient(90deg,#a18b5d 0 3px,#61563f 3px 7px)}
+.force-token-surveillance{background:radial-gradient(circle at center,#c5b47a 0 1px,transparent 1.5px),repeating-radial-gradient(circle at center,transparent 0 5px,#c5b47a33 6px 7px),#4a4939}
