@@ -36,6 +36,7 @@ const techs=[
 ];
 const branchOrder=['Industrie','Terre','Mer','Air','Systèmes'];
 let forceFilter='land';
+const menuItems=[['Nation','◫'],['Économie','▤'],['Marché','⇄'],['Forces','♟'],['Recherche','⌘'],['Diplomatie','◎'],['Alliances','◇'],['Conseil','🏛'],['Journal','≡'],['Statistiques','▥']];
 function player(){return moi==null?null:P[moi]}
 function ensure(p){if(!p)return;if(!Array.isArray(p.forces))p.forces=[];if(!p.recherches||typeof p.recherches!=='object')p.recherches={};if(!p.tech||typeof p.tech!=='object')p.tech={};for(const k of ['or','acier','sci'])if(!Number.isFinite(Number(p[k])))p[k]=0;}
 function hasTech(p,id){return !id||!!p.recherches?.[id]||!!p.tech?.[id]}
@@ -46,7 +47,7 @@ function showPanel(name){
 }
 function buildDock(){
  const dock=$('#onglets');if(!dock)return;
- const items=[['Nation','◫'],['Forces','♟'],['Recherche','⌘'],['Diplomatie','◎'],['Conseil','🏛'],['Journal','≡']];
+ const items=menuItems;
  dock.replaceChildren();
  for(const [name,icon] of items){
   const b=el('button','dock-item'+(onglet===name?' active':''));b.type='button';b.setAttribute('aria-label',name);b.title=name;
@@ -139,6 +140,53 @@ function renderJournal(){
  const panel=$('#menu');const entries=$('#journal');
  if(!entries.children.length)entries.append(el('li','','Aucun événement enregistré pour le moment.'));
 }
+
+function statCard(label,value){const n=el('div','nation-stat');n.append(el('small','',label),el('b','',value));return n}
+function resourceRow(label,value){const n=el('div','ui-resource-row');n.append(el('span','',label),el('b','',value));return n}
+function dashCard(title){const n=el('section','ui-dashboard-card');n.append(el('h3','',title));return n}
+function renderEconomy(){
+ const p=player(),{fiche}=resetPanel('Économie','Budget, ressources et développement civil');
+ if(!p){fiche.append(el('p','','Sélectionne un pays pour gérer son économie.'));return}ensure(p);
+ const stats=el('div','nation-strip');stats.append(statCard('Trésorerie',fmt(p.or)+' Md'),statCard('Acier',fmt(p.acier)),statCard('PIB',fmt(p.pib)+' Md'),statCard('Stabilité',fmt(p.stab)+' %'));fiche.append(stats);
+ const grid=el('div','ui-dashboard-grid'),res=dashCard('Réserves nationales'),dev=dashCard('Capacités civiles');
+ res.append(resourceRow('Budget disponible',fmt(p.or)+' Md'),resourceRow('Acier disponible',fmt(p.acier)),resourceRow('Recherche accumulée',fmt(p.sci)));
+ for(const [name,key] of [['Infrastructures','infrastructure'],['Écoles','ecole'],['Établissements de santé','hopital'],['Capacités énergétiques','centrale']])dev.append(resourceRow(name,fmt(p[key]||0));
+ grid.append(res,dev);fiche.append(grid);
+ fiche.append(el('h3','','Programmes de développement'));
+ const projects=[['Éducation',15,p=>{p.ecole=(p.ecole||0)+1;p.sci+=25}],['Santé publique',15,p=>{p.hopital=(p.hopital||0)+1;p.stab=Math.min(95,(p.stab||0)+6)}],['Infrastructures civiles',20,p=>{p.infrastructure=(p.infrastructure||0)+1;p.or+=5}],['Transition énergétique',25,p=>{p.centrale=(p.centrale||0)+1;p.acier+=10}],['Fonds de recherche',10,p=>p.sci+=45]];
+ const actions=el('div','ui-action-grid');
+ for(const [name,cost,apply] of projects){const b=el('button','ui-action-card');b.type='button';b.disabled=p.or<cost;b.append(el('strong','',name),el('small','', 'Programme de développement national.'),el('em','',cost+' Md'));b.addEventListener('click',()=>{if(p.or<cost)return;p.or-=cost;apply(p);log('Programme lancé : '+name+'.');maj()});actions.append(b)}
+ fiche.append(actions);
+}
+function renderMarket(){
+ const p=player(),{fiche}=resetPanel('Marché','Échanges nationaux à taux fixes');
+ if(!p){fiche.append(el('p','','Sélectionne un pays pour accéder au marché.'));return}ensure(p);
+ const stats=el('div','nation-strip');stats.append(statCard('Trésorerie',fmt(p.or)+' Md'),statCard('Acier',fmt(p.acier)),statCard('Recherche',fmt(p.sci)),statCard('Taux','Fixes'));fiche.append(stats);
+ const trades=[['Acheter de l’acier','12 Md de trésorerie contre 6 acier.',12,'or',6,'acier'],['Vendre de l’acier','8 acier contre 12 Md de trésorerie.',8,'acier',12,'or'],['Financer la recherche','15 Md de trésorerie contre 25 points.',15,'or',25,'sci']];
+ const grid=el('div','ui-action-grid');
+ for(const [name,desc,cost,resource,amount,target] of trades){const b=el('button','ui-action-card');b.type='button';b.disabled=Number(p[resource]||0)<cost;b.append(el('strong','',name),el('small','',desc),el('em','', 'Coût : '+cost+' '+(resource==='or'?'Md':resource)));b.addEventListener('click',()=>{if(Number(p[resource]||0)<cost)return;p[resource]-=cost;p[target]=(Number(p[target])||0)+amount;log('Échange effectué : '+name+'.');maj()});grid.append(b)}
+ fiche.append(grid,el('p','ui-note','Marché local simplifié à taux fixes. Aucun marché multijoueur ni prix dynamique n’est simulé.'));
+}
+function renderAlliances(){
+ const p=player(),{fiche}=resetPanel('Alliances','Coalitions et coopération');
+ if(!p){fiche.append(el('p','','Sélectionne un pays pour consulter les alliances.'));return}
+ const allies=p.allies,items=allies instanceof Set?[...allies]:Array.isArray(allies)?allies:[];
+ fiche.append(el('div','nation-strip',statCard('Alliés connus',String(items.length)),statCard('Voisins',String(Array.isArray(p.v)?p.v.length:0))));
+ if(!items.length)fiche.append(el('p','','Aucune alliance enregistrée dans les données actuellement accessibles.'));
+ else{const grid=el('div','ui-action-grid');for(const id of items){const card=el('article','ui-action-card');card.append(el('strong','',P[id]?.nom||String(id)),el('small','','Membre de la coalition'));grid.append(card)}fiche.append(grid)}
+ fiche.append(el('p','ui-note','Affichage des alliances déjà présentes dans les données de partie. Les invitations et accords partagés restent à relier au moteur multijoueur.'));
+}
+function renderStats(){
+ const p=player(),{fiche}=resetPanel('Statistiques','Indicateurs nationaux');
+ if(!p){fiche.append(el('p','','Sélectionne un pays pour afficher les statistiques.'));return}ensure(p);
+ const grid=el('div','ui-dashboard-grid'),econ=dashCard('Économie'),soc=dashCard('Société'),mil=dashCard('Forces et recherche');
+ econ.append(resourceRow('PIB',fmt(p.pib)+' Md'),resourceRow('Trésorerie',fmt(p.or)+' Md'),resourceRow('Acier',fmt(p.acier)));
+ soc.append(resourceRow('Population',fmt(p.pop)+' M'),resourceRow('Stabilité',fmt(p.stab)+' %'));
+ mil.append(resourceRow('Unités recensées',String(p.forces.length)),resourceRow('Technologies acquises',String(techs.filter(t=>hasTech(p,t.id)).length)));
+ for(const d of domains)mil.append(resourceRow(d.label,String(p.forces.filter(u=>units.find(x=>x.id===u.type)?.domain===d.id).length)));
+ grid.append(econ,soc,mil);fiche.append(grid);
+}
+
 function renderCurrent(){
  buildDock();
  const panel=$('#menu');if(panel.hidden)return;
@@ -146,6 +194,10 @@ function renderCurrent(){
  if(onglet==='Forces')renderForces();
  else if(onglet==='Recherche')renderResearch();
  else if(onglet==='Diplomatie')renderDiplomacy();
+ else if(onglet==='Alliances')renderAlliances();
+ else if(onglet==='Économie')renderEconomy();
+ else if(onglet==='Marché')renderMarket();
+ else if(onglet==='Statistiques')renderStats();
  else if(onglet==='Journal')renderJournal();
  else renderNation();
 }
