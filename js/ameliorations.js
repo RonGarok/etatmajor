@@ -83,9 +83,15 @@
     const i=Number(path.dataset.i);if(!Number.isInteger(i)||!P[i])return;
     const country=P[i].maitre;if(!Number.isInteger(country)||!P[country])return;
     e.preventDefault();
-    if(moi==null){if(enLigne||mode!=='solo')return;moi=country;sel=country;onglet='Pays';$('#accueil').hidden=true;log('Tu diriges désormais '+P[country].nom+'.')}
-    else{sel=country;onglet=country===moi?'Pays':'Diplomatie'}
-    choisir(country);if(moi!=null)menu.hidden=false;maj();
+    if(moi==null){
+      sel=country;onglet='Pays';$('#accueil').hidden=true;
+      choisir(country);
+      const pick=[...$('#ordres').querySelectorAll('button')].find(b=>b.textContent.trim()==='Diriger ce pays'&&!b.disabled);
+      if(pick)pick.click();
+      return;
+    }
+    sel=country;onglet=country===moi?'Pays':'Diplomatie';
+    choisir(country);menu.hidden=false;maj();
   });
   $('#nouveau').addEventListener('close',()=>{
     if(mode==='solo'&&!enLigne&&moi==null){$('#nom').textContent='Double-clique sur un pays';if($('#annonce').textContent.includes('Clic droit'))$('#annonce').textContent='Double-clique sur le pays que tu veux diriger.'}
