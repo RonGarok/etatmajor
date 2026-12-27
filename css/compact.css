@@ -1,0 +1,68 @@
+:root{font-size:13px;--panel:#f3f2eb;--line:#879398}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--panel:#20292d;--line:#63747a}}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font:13px/1.35 'Barlow Semi Condensed',Arial,sans-serif}
+header{gap:3px 8px;padding:3px 7px;min-height:36px}
+header b{font-size:1rem}
+#stats,#date{font-size:.78rem}
+#temps{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin-left:auto}
+#temps button{font-size:.78rem;padding:2px 6px;margin:1px}
+main{flex:1;min-height:0;min-width:0}
+#carte{width:100%;height:100%;min-width:0;display:block}
+#onglets{display:flex;align-items:center;gap:2px;min-height:34px;padding:2px 5px;overflow-x:auto;justify-content:flex-start}
+#onglets button{flex:0 0 auto;min-width:32px;max-width:44px;padding:3px 6px;font-size:1rem}
+#menu{position:fixed!important;z-index:8;right:8px!important;left:auto!important;top:46px!important;bottom:42px!important;transform:none!important;width:min(380px,calc(100vw - 16px))!important;max-height:none!important;display:flex!important;flex-direction:column;gap:5px;padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:5px;box-shadow:0 8px 26px #0004;overflow:auto;font-size:.86rem}
+#menu[hidden]{display:none!important}
+#menu>:not(#fermer){min-width:0}
+#fermer{align-self:flex-end;padding:2px 7px}
+#fiche{font-size:.86rem;line-height:1.32;white-space:pre-line;overflow-wrap:anywhere}
+#ordres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;align-content:start}
+#ordres button{width:100%;min-width:0;margin:0;padding:4px 5px;text-align:left;font-size:.78rem;line-height:1.2}
+#ordres h3,#fiche h3{grid-column:1/-1;margin:7px 0 2px;padding-bottom:3px;border-bottom:1px solid var(--line);font-size:.93rem}
+#journal{padding:0;margin:0;list-style:none;font-size:.8rem;max-height:180px;overflow:auto}
+#journal li{padding:4px 0;border-top:1px solid var(--line)}
+#annonce{position:fixed;z-index:10;left:8px;bottom:40px;max-width:min(420px,90vw);padding:5px 8px;font-size:.82rem}
+#accueil{padding:5vw}
+#accueil>div{width:min(330px,100%)}
+#accueil h1{font-size:clamp(2.5rem,5vw,3.5rem);line-height:1;margin:0 0 8px}
+#accueil button{font-size:.95rem;padding:7px 9px;margin:3px 0}
+dialog{max-width:min(390px,94vw);max-height:86vh;overflow:auto;padding:13px}
+dialog h2{font-size:1.15rem;margin:0 0 8px}
+dialog .c{display:block;margin:8px 0}
+dialog .c[hidden]{display:none}
+dialog input:not([type=checkbox]),dialog select{display:block;width:min(280px,100%);font:inherit;padding:5px}
+.inv{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:3px}
+.inv div{padding:3px 1px}
+.inv i{font-size:1.15rem}
+.inv small{font-size:.68rem}
+.bio-card{margin-top:8px;padding:7px;border:1px solid var(--line);border-radius:4px;background:color-mix(in srgb,var(--land) 40%,transparent)}
+.bio-card h3{margin:0 0 5px;font-size:.94rem}
+.bio-card p{margin:0 0 7px;line-height:1.32}
+.bio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.bio-grid>div{display:flex;flex-direction:column;min-width:0;padding:4px;border:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-radius:3px}
+.bio-grid small,.bio-note{font-size:.69rem;opacity:.8}
+.bio-grid b{font-size:.8rem;overflow-wrap:anywhere}
+.bio-note{display:block;margin-top:5px}
+.mission-list{display:grid;gap:4px}
+.mission{padding:6px;border:1px solid var(--line);border-radius:3px}
+.mission.complete{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,transparent)}
+.mission p{margin:3px 0;font-size:.78rem}
+.mission small,.mission-status{font-size:.7rem;opacity:.8}
+.mission button{display:block;margin:4px 0 0}
+.focus-current{font-size:.78rem;margin:4px 0}
+@media(max-width:700px){
+ body{font-size:12px}
+ header{gap:2px 4px;padding:3px 4px;min-height:32px}
+ header b{font-size:.86rem}
+ #stats{max-width:28vw;font-size:.68rem}
+ #date{font-size:.68rem}
+ #temps{gap:1px}
+ #temps button{font-size:.68rem;padding:2px 4px}
+ #onglets{min-height:31px;padding:2px 4px}
+ #onglets button{min-width:29px;max-width:38px;font-size:.94rem;padding:3px 5px}
+ #menu{top:38px!important;bottom:36px!important;right:5px!important;width:calc(100vw - 10px)!important;padding:6px}
+ #ordres button{font-size:.75rem;padding:4px}
+ #annonce{bottom:36px;left:5px}
+ #accueil{padding:7vw}
+}
+@media(max-height:520px){#menu{top:36px!important;bottom:34px!important;padding:5px}#fiche{font-size:.8rem}#ordres button{padding:3px 4px}}
