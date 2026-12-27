@@ -171,7 +171,7 @@ function renderAlliances(){
  const p=player(),{fiche}=resetPanel('Alliances','Coalitions et coopération');
  if(!p){fiche.append(el('p','','Sélectionne un pays pour consulter les alliances.'));return}
  const allies=p.allies,items=allies instanceof Set?[...allies]:Array.isArray(allies)?allies:[];
- fiche.append(el('div','nation-strip',statCard('Alliés connus',String(items.length)),statCard('Voisins',String(Array.isArray(p.v)?p.v.length:0))));
+ const summary=el('div','nation-strip');summary.append(statCard('Alliés connus',String(items.length)),statCard('Voisins',String(Array.isArray(p.v)?p.v.length:0)));fiche.append(summary);
  if(!items.length)fiche.append(el('p','','Aucune alliance enregistrée dans les données actuellement accessibles.'));
  else{const grid=el('div','ui-action-grid');for(const id of items){const card=el('article','ui-action-card');card.append(el('strong','',P[id]?.nom||String(id)),el('small','','Membre de la coalition'));grid.append(card)}fiche.append(grid)}
  fiche.append(el('p','ui-note','Affichage des alliances déjà présentes dans les données de partie. Les invitations et accords partagés restent à relier au moteur multijoueur.'));
