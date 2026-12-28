@@ -69,6 +69,9 @@ dialog input:not([type=checkbox]),dialog select{display:block;width:min(280px,10
 
 /* Barre de navigation inférieure : hauteur strictement compacte */
 nav#onglets{
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  justify-content:flex-start!important;
   flex:0 0 36px!important;
   height:36px!important;
   min-height:36px!important;
