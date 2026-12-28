@@ -1,0 +1,33 @@
+/* Interface du système politique */
+#menu[data-o=Politique]{width:min(760px,96vw)!important;max-height:min(78vh,720px)!important}
+.pol-header h2{margin:2px 0;font-size:1.2rem}
+.pol-header p,.pol-muted{margin:2px 0 8px;opacity:.75}
+.pol-subnav{display:flex;flex-wrap:wrap;gap:3px;margin:5px 0 9px}
+.pol-subnav button{font-size:.76rem;padding:4px 7px}
+.pol-card{border:1px solid var(--line);border-radius:4px;padding:7px;margin:5px 0;background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.pol-card p{margin:5px 0;font-size:.8rem}
+.pol-card>button{margin-top:6px;font-size:.78rem}
+.pol-status{display:block;margin:6px 0;color:var(--moi)}
+.pol-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.pol-grid article{padding:7px;border:1px solid var(--line);border-radius:4px}
+.pol-grid article p{margin:4px 0;font-size:.76rem}
+.pol-party{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;margin-top:6px}
+.pol-bar{height:6px;background:color-mix(in srgb,var(--line) 25%,transparent);border-radius:8px;overflow:hidden;margin:2px 0 6px}
+.pol-bar i{display:block;height:100%;border-radius:8px}
+.pol-region{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:.8rem}
+.pol-region small{opacity:.72;text-align:right}
+.pol-foot{display:block;margin-top:10px;opacity:.65;font-size:.68rem}
+.pol-points{font-weight:600}
+.pol-card details{margin-top:6px;font-size:.76rem}
+.pol-card details p{padding:2px 0;border-top:1px solid var(--line)}
+.pol-subnav button:disabled{opacity:1;border-color:var(--moi);background:color-mix(in srgb,var(--moi) 15%,transparent)}
+.research-tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:start}
+.research-branch{min-width:0;padding:5px;border:1px solid var(--line);border-radius:4px}
+.research-branch h4{margin:2px 0 7px;font-size:.86rem}
+.research-node{padding:6px;margin:5px 0;border:1px solid var(--line);border-radius:4px;background:color-mix(in srgb,var(--panel) 75%,transparent)}
+.research-node p{font-size:.73rem;margin:4px 0}
+.research-node small{display:block;font-size:.65rem;opacity:.72;margin-top:3px}
+.research-node button{width:100%;font-size:.72rem;margin:6px 0 0;padding:4px}
+.research-node.researched{border-color:#648d65;background:color-mix(in srgb,#648d65 13%,transparent)}
+.research-node.locked{opacity:.62}
+@media(max-width:700px){#menu[data-o=Politique]{width:calc(100vw - 10px)!important;max-height:76vh!important}.pol-grid{grid-template-columns:1fr}.research-tree{grid-template-columns:1fr}.research-branch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.research-branch h4{grid-column:1/-1}.research-node{margin:0}.pol-subnav button{font-size:.7rem;padding:3px 5px}}
