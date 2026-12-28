@@ -65,7 +65,8 @@
  }
  function opinion(s,law,region,i,p){
   const matching=PARTIS.filter(x=>x.views.includes(law.type)).reduce((a,x)=>a+support(s,x.id),0);
-  const mood=matching/100*62+((p.stab||50)-50)*.24;
+  const decentralBonus=s.recherches.includes('decentral')?5:0;
+  const mood=matching/100*62+((p.stab||50)-50)*.24+decentralBonus;
   const variation=((i*17+(p.i||0)*13+law.id.length*7)%29)-14;
   return clamp(Math.round(mood+variation+24),5,95);
  }
@@ -143,6 +144,19 @@
   const grid=box(host,'pol-grid');
   [['Assemblée nationale','Chambre représentant les courants politiques et votant les lois.'],['Sénat','Chambre représentant les territoires ; sa majorité peut confirmer ou bloquer un texte.'],['Gouvernement','Dépose les projets, fixe les priorités et promulgue les lois adoptées.'],['Conseil constitutionnel','Contrôle de conformité simulé, accessible après la recherche Transparence publique.']].forEach(([name,desc])=>{const c=document.createElement('article'),h=document.createElement('b'),p=document.createElement('p');h.textContent=name;p.textContent=desc;c.append(h,p);grid.append(c)});
  }
+ function applyResearch(p,s,node){
+  switch(node.id){
+   case'admin':p.stab=clamp((p.stab||50)+2,0,100);break;
+   case'decentral':p.rel=clamp((p.rel||50)+3,0,100);break;
+   case'transparency':p.stab=clamp((p.stab||50)+1,0,100);p.rel=clamp((p.rel||50)+5,0,100);break;
+   case'industry2':p.usine=(p.usine||0)+1;break;
+   case'research':p.sci=(p.sci||0)+30;break;
+   case'infrastructure':p.infrastructure=(p.infrastructure||0)+1;break;
+   case'grid':p.centrale=(p.centrale||0)+1;break;
+   case'renewable':p.centrale=(p.centrale||0)+1;p.sci=(p.sci||0)+10;break;
+   case'storage':p.stab=clamp((p.stab||50)+2,0,100);p.acier=(p.acier||0)+10;break;
+  }
+ }
  function renderResearch(p,s,host){
   heading(host,'Arbre de recherche politique');
   const info=document.createElement('p');info.className='pol-muted';info.textContent='Investis des points de recherche pour débloquer des capacités institutionnelles, économiques et énergétiques.';host.append(info);
@@ -155,7 +169,7 @@
     const title=document.createElement('b');title.textContent=node.name;const desc=document.createElement('p');desc.textContent=node.desc;const req=document.createElement('small');req.textContent=node.requires.length?'Prérequis : '+node.requires.map(r=>RECHERCHES.find(x=>x.id===r)?.name||r).join(', '):'Prérequis : aucun';
     const effect=document.createElement('small');effect.textContent='Effet : '+node.effect;card.append(title,desc,req,effect);
     card.append(button(done?'Recherche terminée':locked?'Prérequis manquants':'Débloquer · '+node.cost+' pts',()=>{
-     if(done||locked||(p.sci||0)<node.cost)return;p.sci-=node.cost;s.recherches.push(node.id);addLog('Recherche terminée : '+node.name+'.');maj();
+     if(done||locked||(p.sci||0)<node.cost)return;p.sci-=node.cost;s.recherches.push(node.id);applyResearch(p,s,node);addLog('Recherche terminée : '+node.name+'.');maj();
     },done||locked||(p.sci||0)<node.cost));
     col.append(card);
    });tree.append(col);
@@ -193,6 +207,4 @@
   }
   if(me&&onglet==='Politique')render(me);
  };
- const oldTour=tour;
- tour=()=>{oldTour();if(moi!=null&&P[moi]){const s=state(P[moi]);if(typeof mois==='number'&&mois>=s.election){s.election=mois+48;addLog('Échéance électorale : les équilibres politiques sont réévalués.');}}};
 })();
