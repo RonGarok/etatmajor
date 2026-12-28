@@ -95,9 +95,11 @@
   addLog('Assemblée nationale : '+yes+' % des sièges favorables à « '+law.title+' ».');
  }
  function runSenate(s,law,proposal){
-  const seats=seatTable(s,true),yes=seats.reduce((a,x)=>a+(x.party.views.includes(law.type)?x.seats:0),0);
+  const delegations=proposal.votes||[];
+  const total=delegations.length||1;
+  const yes=Math.round(delegations.filter(x=>x.approval>=55).length/total*100);
   proposal.senate={yes,no:100-yes};proposal.status=yes>=50?'adopted':'rejected';
-  addLog('Sénat : '+yes+' % des sièges favorables à « '+law.title+' ».');
+  addLog('Sénat : '+yes+' % des délégations territoriales favorables à « '+law.title+' ».');
  }
  function enact(p,proposal,law){
   if((p.or||0)<law.cost)return;
