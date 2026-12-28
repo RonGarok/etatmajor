@@ -66,3 +66,53 @@ dialog input:not([type=checkbox]),dialog select{display:block;width:min(280px,10
  #accueil{padding:7vw}
 }
 @media(max-height:520px){#menu{top:36px!important;bottom:34px!important;padding:5px}#fiche{font-size:.8rem}#ordres button{padding:3px 4px}}
+
+/* Barre de navigation inférieure : hauteur strictement compacte */
+nav#onglets{
+  flex:0 0 36px!important;
+  height:36px!important;
+  min-height:36px!important;
+  max-height:36px!important;
+  width:100%;
+  margin:0!important;
+  padding:2px 6px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center;
+  gap:3px!important;
+  overflow-x:auto;
+  overflow-y:hidden;
+  box-sizing:border-box;
+}
+nav#onglets button{
+  flex:0 0 auto!important;
+  height:28px!important;
+  min-height:28px!important;
+  max-height:28px!important;
+  min-width:30px!important;
+  width:auto!important;
+  max-width:110px!important;
+  margin:0!important;
+  padding:2px 8px!important;
+  font-size:.88rem!important;
+  line-height:1!important;
+  white-space:nowrap;
+}
+@media(max-width:700px){
+  nav#onglets{
+    flex-basis:32px!important;
+    height:32px!important;
+    min-height:32px!important;
+    max-height:32px!important;
+    padding:1px 4px!important;
+    gap:2px!important;
+  }
+  nav#onglets button{
+    height:26px!important;
+    min-height:26px!important;
+    max-height:26px!important;
+    min-width:28px!important;
+    padding:2px 6px!important;
+    font-size:.82rem!important;
+  }
+}
