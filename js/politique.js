@@ -168,7 +168,8 @@
   names.forEach((name,i)=>{const line=document.createElement('div');line.className='pol-region';const n=document.createElement('span');n.textContent=name;const status=document.createElement('small');const latest=s.lois.filter(x=>x.votes?.some(v=>v.name===name)).slice(-1)[0],vote=latest?.votes.find(v=>v.name===name);status.textContent=vote?(vote.yes?'Dernier vote : POUR':'Dernier vote : CONTRE'):'En attente d’un projet';line.append(n,status);card.append(line)});
  }
  function render(p){
-  const s=state(p),fi=$('#fiche'),orders=$('#ordres');fi.replaceChildren();orders.replaceChildren();
+  const s=state(p),fi=$('#fiche'),orders=$('#ordres');
+  $('#menu').dataset.o='Politique';fi.replaceChildren();orders.replaceChildren();
   const top=document.createElement('div');top.className='pol-header';const h=document.createElement('h2');h.textContent='Institutions & vie politique';const sub=document.createElement('p');sub.textContent='Gouvernement · régions · Parlement · recherche';top.append(h,sub);fi.append(top);
   const nav=box(fi,'pol-subnav');
   [['overview','Institutions'],['regions','Régions'],['laws','Projets de loi'],['parties','Courants politiques'],['research','Recherche']].forEach(([id,name])=>nav.append(button(name,()=>{s.view=id;maj()},(s.view||'overview')===id)));
